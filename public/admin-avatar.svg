@@ -47,7 +47,6 @@
     <circle cx="100" cy="78" r="92" fill="url(#glow)"/>
     <circle cx="100" cy="100" r="98" fill="none" stroke="#FBBF24" stroke-width="2.5" stroke-opacity="0.9"/>
 
-    <!-- Sterne / Schnee -->
     <g fill="#FFFFFF">
       <circle cx="28" cy="32" r="1.6" opacity="0.9"/><circle cx="172" cy="28" r="1.3" opacity="0.8"/>
       <circle cx="152" cy="52" r="1" opacity="0.7"/><circle cx="42" cy="58" r="1" opacity="0.6"/>
@@ -58,30 +57,23 @@
       <path d="M32 28 v8 M28 32 h8"/><path d="M168 36 v7 M164.5 39.5 h7"/>
     </g>
 
-    <!-- Schultern / Hoodie -->
     <path d="M28 196 C28 158 58 140 100 140 C142 140 172 158 172 196 L172 200 L28 200 Z" fill="url(#hoodie)"/>
     <path d="M72 144 C82 154 118 154 128 144 L124 164 C112 172 88 172 76 164 Z" fill="#0F172A"/>
     <path d="M86 158 L100 188 L114 158" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
 
-    <!-- Hals -->
     <rect x="86" y="118" width="28" height="34" rx="10" fill="#E8A87C"/>
 
-    <!-- Kopf -->
     <path d="M100 28 C132 28 148 52 148 84 C148 112 134 134 100 134 C66 134 52 112 52 84 C52 52 68 28 100 28 Z" fill="url(#skin)"/>
 
-    <!-- Haare -->
     <path d="M52 82 C50 44 70 26 100 26 C130 26 150 44 148 82 C144 58 136 46 122 42 C128 50 126 58 118 56 C116 46 102 40 88 48 C78 54 62 58 52 82 Z" fill="url(#hair)"/>
     <path d="M62 62 C74 38 96 32 112 38 C96 40 80 48 72 62 Z" fill="#7A4A26" opacity="0.7"/>
 
-    <!-- Ohren -->
     <circle cx="52" cy="96" r="9" fill="#E8A87C"/><circle cx="148" cy="96" r="9" fill="#E8A87C"/>
     <circle cx="52" cy="96" r="4" fill="#C97A4A" opacity="0.6"/><circle cx="148" cy="96" r="4" fill="#C97A4A" opacity="0.6"/>
 
-    <!-- Augenbrauen -->
     <path d="M70 84 Q82 78 94 82" fill="none" stroke="#3A1F0D" stroke-width="3.5" stroke-linecap="round"/>
     <path d="M106 82 Q118 78 130 84" fill="none" stroke="#3A1F0D" stroke-width="3.5" stroke-linecap="round"/>
 
-    <!-- Augen -->
     <g>
       <ellipse cx="82" cy="94" rx="7.5" ry="6" fill="#FFFFFF"/>
       <ellipse cx="118" cy="94" rx="7.5" ry="6" fill="#FFFFFF"/>
@@ -89,18 +81,14 @@
       <circle cx="84.5" cy="93.5" r="1.2" fill="#FFFFFF"/><circle cx="120.5" cy="93.5" r="1.2" fill="#FFFFFF"/>
     </g>
 
-    <!-- Nase -->
     <path d="M98 100 Q100 108 102 100" fill="none" stroke="#C97A4A" stroke-width="1.8" stroke-linecap="round"/>
 
-    <!-- Lächeln -->
     <path d="M82 112 Q100 124 118 112" fill="none" stroke="#7C2D12" stroke-width="3" stroke-linecap="round"/>
     <path d="M84 114 Q100 122 116 114" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.5"/>
 
-    <!-- Wangen -->
     <ellipse cx="68" cy="108" rx="7" ry="4" fill="#F59E0B" opacity="0.25"/>
     <ellipse cx="132" cy="108" rx="7" ry="4" fill="#F59E0B" opacity="0.25"/>
 
-    <!-- Krone -->
     <g filter="url(#soft2)">
       <path d="M64 38 L74 14 L92 30 L100 10 L108 30 L126 14 L136 38 L136 52 L64 52 Z" fill="url(#gold)" stroke="#92400E" stroke-width="1.5" stroke-linejoin="round"/>
     </g>
@@ -112,7 +100,6 @@
     <circle cx="100" cy="10" r="3" fill="#FDE68A"/><circle cx="74" cy="14" r="2.4" fill="#FDE68A"/><circle cx="126" cy="14" r="2.4" fill="#FDE68A"/>
     <path d="M70 20 L94 34 M130 20 L106 34" stroke="#FFFFFF" stroke-width="1" opacity="0.7"/>
 
-    <!-- Name -->
     <g>
       <rect x="42" y="162" width="116" height="26" rx="13" fill="#0B1220" opacity="0.88" stroke="#FBBF24" stroke-width="1.2"/>
       <text x="100" y="179.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="800" fill="#FDE68A" letter-spacing="1.5">DANIEL</text>
