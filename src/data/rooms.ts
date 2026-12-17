@@ -19,7 +19,7 @@ export interface RoomConfig {
 export const ROOMS: RoomConfig[] = [
   {
     id: 'classic',
-    imagePath: '/src/assets/images/cozy_christmas_fireplace_room_1797509977609.jpg',
+    imagePath: 'https://raw.githubusercontent.com/davidbader1234-prog/squishyfabrik/main/src/assets/images/cozy_christmas_fireplace_room_1797509977609.jpg',
     name: {
       de: 'Klassisches Wohnzimmer',
       en: 'Classic Living Room',
@@ -46,7 +46,7 @@ export const ROOMS: RoomConfig[] = [
   },
   {
     id: 'alpine',
-    imagePath: '/src/assets/images/alpine_chalet_trees_room_1797510997876.jpg',
+    imagePath: 'https://raw.githubusercontent.com/davidbader1234-prog/squishyfabrik/main/src/assets/images/alpine_chalet_trees_room_1797510997876.jpg',
     name: {
       de: 'Alpenhütte · 2 Tannenbäume',
       en: 'Alpine Chalet · 2 Trees',
@@ -73,7 +73,7 @@ export const ROOMS: RoomConfig[] = [
   },
   {
     id: 'wintergarten',
-    imagePath: '/src/assets/images/wintergarten_trees_stove_room_1797510997422.jpg',
+    imagePath: 'https://raw.githubusercontent.com/davidbader1234-prog/squishyfabrik/main/src/assets/images/wintergarten_trees_stove_room_1797510997422.jpg',
     name: {
       de: 'Wintergarten · Tannenwald',
       en: 'Winter Garden · Pine Grove',
@@ -104,7 +104,7 @@ export const ROOMS: RoomConfig[] = [
   },
   {
     id: 'salon',
-    imagePath: '/src/assets/images/festive_salon_tree_hearth_1797510997468.jpg',
+    imagePath: 'https://raw.githubusercontent.com/davidbader1234-prog/squishyfabrik/main/src/assets/images/festive_salon_tree_hearth_1797510997468.jpg',
     name: {
       de: 'Festlicher Weihnachtssalon',
       en: 'Grand Holiday Salon',
