@@ -1,0 +1,328 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private Christmas fireplace preferences, creator profile details, followed creators, and saved Magic Gallery posts for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Creator display name",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "firstName": {
+          "type": "string",
+          "description": "Creator first name",
+          "maxLength": 40
+        },
+        "lastName": {
+          "type": "string",
+          "description": "Creator last name",
+          "maxLength": 40
+        },
+        "birthDate": {
+          "type": "string",
+          "description": "Creator birthdate (YYYY-MM-DD)",
+          "maxLength": 20
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "Compressed avatar data URL, HTTPS photo URL, or /admin-avatar.svg",
+          "maxLength": 220000
+        },
+        "isAdmin": {
+          "type": "boolean"
+        },
+        "language": {
+          "type": "string",
+          "description": "Selected app language code or auto",
+          "minLength": 2,
+          "maxLength": 12,
+          "pattern": "^(auto|[a-z]{2}(-[A-Z]{2})?)$"
+        },
+        "roomId": {
+          "type": "string",
+          "enum": ["classic", "alpine", "wintergarten", "salon"]
+        },
+        "intensity": {
+          "type": "string",
+          "enum": ["gentle", "cozy", "roaring"]
+        },
+        "mood": {
+          "type": "string",
+          "enum": ["classic", "pine", "amber"]
+        },
+        "soundEnabled": {
+          "type": "boolean"
+        },
+        "volume": {
+          "type": "number"
+        },
+        "winterWind": {
+          "type": "boolean"
+        },
+        "snowfall": {
+          "type": "boolean"
+        },
+        "roomWarmth": {
+          "type": "number"
+        },
+        "treeLightsIntensity": {
+          "type": "number"
+        },
+        "favorites": {
+          "type": "array",
+          "description": "Bookmarked search items (max 20)"
+        },
+        "followingIds": {
+          "type": "array",
+          "description": "Followed creator UIDs (max 50)"
+        },
+        "savedPostIds": {
+          "type": "array",
+          "description": "Saved Magic Gallery post IDs (max 50)"
+        },
+        "cozyMinutes": {
+          "type": "number"
+        },
+        "sessionsCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "firstName",
+        "lastName",
+        "birthDate",
+        "avatarUrl",
+        "isAdmin",
+        "language",
+        "roomId",
+        "intensity",
+        "mood",
+        "soundEnabled",
+        "volume",
+        "winterWind",
+        "snowfall",
+        "roomWarmth",
+        "treeLightsIntensity",
+        "favorites",
+        "followingIds",
+        "savedPostIds",
+        "cozyMinutes",
+        "sessionsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicCreatorProfile": {
+      "title": "PublicCreatorProfile",
+      "description": "Public non-PII creator profile displayed on posts.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 220000
+        },
+        "isAdmin": {
+          "type": "boolean"
+        },
+        "followersCount": {
+          "type": "number"
+        },
+        "downloadsCount": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "avatarUrl", "isAdmin", "followersCount", "updatedAt"]
+    },
+    "CreatorPost": {
+      "title": "CreatorPost",
+      "description": "Public creator showcase card with preview images, title, description, and downloadable/printable file metadata.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "authorAvatarUrl": {
+          "type": "string",
+          "maxLength": 220000
+        },
+        "authorIsAdmin": {
+          "type": "boolean"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "images": {
+          "type": "array",
+          "description": "Compressed preview images (1 to 6)"
+        },
+        "fileCount": {
+          "type": "number"
+        },
+        "fileNames": {
+          "type": "array",
+          "description": "Names of uploaded downloadable files (1 to 20)"
+        },
+        "likesCount": {
+          "type": "number"
+        },
+        "downloadsCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "authorId",
+        "authorName",
+        "authorAvatarUrl",
+        "authorIsAdmin",
+        "title",
+        "description",
+        "images",
+        "fileCount",
+        "fileNames",
+        "likesCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PostFile": {
+      "title": "PostFile",
+      "description": "Individual downloadable and printable file attached to a CreatorPost.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "postId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "mimeType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "size": {
+          "type": "number"
+        },
+        "dataUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 980000
+        },
+        "downloadUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "order": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "postId", "authorId", "name", "mimeType", "size", "dataUrl", "order", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserAccount"
+      },
+      "description": "Private creator account, preferences, and Magic Gallery references."
+    },
+    "/publicCreators/{userId}": {
+      "schema": {
+        "$ref": "#/entities/PublicCreatorProfile"
+      },
+      "description": "Public non-PII creator info for display and follower counts."
+    },
+    "/posts/{postId}": {
+      "schema": {
+        "$ref": "#/entities/CreatorPost"
+      },
+      "description": "Public creator posts displayed on the start feed and search."
+    },
+    "/posts/{postId}/files/{fileId}": {
+      "schema": {
+        "$ref": "#/entities/PostFile"
+      },
+      "description": "Downloadable and printable files belonging to a creator post (up to 20 per post)."
+    }
+  }
+}

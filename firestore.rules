@@ -1,0 +1,456 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny all by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email == 'mybackfactory@gmail.com' &&
+        request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+
+    function isValidUserAccount(data) {
+      return data.keys().hasAll([
+        'uid',
+        'displayName',
+        'firstName',
+        'lastName',
+        'birthDate',
+        'avatarUrl',
+        'isAdmin',
+        'language',
+        'roomId',
+        'intensity',
+        'mood',
+        'soundEnabled',
+        'volume',
+        'winterWind',
+        'snowfall',
+        'roomWarmth',
+        'treeLightsIntensity',
+        'favorites',
+        'followingIds',
+        'savedPostIds',
+        'cozyMinutes',
+        'sessionsCount',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'uid',
+        'displayName',
+        'firstName',
+        'lastName',
+        'birthDate',
+        'avatarUrl',
+        'isAdmin',
+        'language',
+        'roomId',
+        'intensity',
+        'mood',
+        'soundEnabled',
+        'volume',
+        'winterWind',
+        'snowfall',
+        'roomWarmth',
+        'treeLightsIntensity',
+        'favorites',
+        'followingIds',
+        'savedPostIds',
+        'cozyMinutes',
+        'sessionsCount',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.uid is string &&
+      data.uid == request.auth.uid &&
+      isValidId(data.uid) &&
+      data.displayName is string &&
+      data.displayName.size() >= 1 &&
+      data.displayName.size() <= 40 &&
+      (isAdmin() || data.displayName.lower() != 'admin') &&
+      data.firstName is string &&
+      data.firstName.size() <= 40 &&
+      data.lastName is string &&
+      data.lastName.size() <= 40 &&
+      data.birthDate is string &&
+      data.birthDate.size() <= 20 &&
+      data.avatarUrl is string &&
+      data.avatarUrl.size() <= 220000 &&
+      data.isAdmin is bool &&
+      data.isAdmin == isAdmin() &&
+      data.language is string &&
+      data.language.size() >= 2 &&
+      data.language.size() <= 12 &&
+      data.language.matches('^(auto|[a-z]{2}(-[A-Z]{2})?)$') &&
+      data.roomId in ['classic', 'alpine', 'wintergarten', 'salon'] &&
+      data.intensity in ['gentle', 'cozy', 'roaring'] &&
+      data.mood in ['classic', 'pine', 'amber'] &&
+      data.soundEnabled is bool &&
+      data.volume is number &&
+      data.volume >= 0 &&
+      data.volume <= 1 &&
+      data.winterWind is bool &&
+      data.snowfall is bool &&
+      data.roomWarmth is number &&
+      data.roomWarmth >= 0.3 &&
+      data.roomWarmth <= 1 &&
+      data.treeLightsIntensity is number &&
+      data.treeLightsIntensity >= 0 &&
+      data.treeLightsIntensity <= 1 &&
+      data.favorites is list &&
+      data.favorites.size() <= 20 &&
+      (data.favorites.size() == 0 || (data.favorites[0] is string && data.favorites[0].size() <= 64)) &&
+      data.followingIds is list &&
+      data.followingIds.size() <= 50 &&
+      (data.followingIds.size() == 0 || (data.followingIds[0] is string && data.followingIds[0].size() <= 128)) &&
+      data.savedPostIds is list &&
+      data.savedPostIds.size() <= 50 &&
+      (data.savedPostIds.size() == 0 || (data.savedPostIds[0] is string && data.savedPostIds[0].size() <= 128)) &&
+      data.cozyMinutes is number &&
+      data.cozyMinutes >= 0 &&
+      data.cozyMinutes <= 1000000 &&
+      data.sessionsCount is number &&
+      data.sessionsCount >= 0 &&
+      data.sessionsCount <= 1000000 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidPublicCreator(data, userId) {
+      return data.keys().hasAll([
+        'uid',
+        'displayName',
+        'avatarUrl',
+        'isAdmin',
+        'followersCount',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'uid',
+        'displayName',
+        'avatarUrl',
+        'isAdmin',
+        'followersCount',
+        'downloadsCount',
+        'updatedAt'
+      ]) &&
+      data.uid is string &&
+      data.uid == userId &&
+      isValidId(data.uid) &&
+      data.displayName is string &&
+      data.displayName.size() >= 1 &&
+      data.displayName.size() <= 40 &&
+      data.avatarUrl is string &&
+      data.avatarUrl.size() <= 220000 &&
+      data.isAdmin is bool &&
+      data.followersCount is number &&
+      data.followersCount >= 0 &&
+      data.followersCount <= 10000000 &&
+      (!('downloadsCount' in data) || (data.downloadsCount is number && data.downloadsCount >= 0 && data.downloadsCount <= 10000000)) &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidCreatorPost(data, postId) {
+      return data.keys().hasAll([
+        'id',
+        'authorId',
+        'authorName',
+        'authorAvatarUrl',
+        'authorIsAdmin',
+        'title',
+        'description',
+        'images',
+        'fileCount',
+        'fileNames',
+        'likesCount',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'id',
+        'authorId',
+        'authorName',
+        'authorAvatarUrl',
+        'authorIsAdmin',
+        'title',
+        'description',
+        'images',
+        'fileCount',
+        'fileNames',
+        'likesCount',
+        'downloadsCount',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.id is string &&
+      data.id == postId &&
+      isValidId(data.id) &&
+      data.authorId is string &&
+      isValidId(data.authorId) &&
+      data.authorName is string &&
+      data.authorName.size() >= 1 &&
+      data.authorName.size() <= 40 &&
+      data.authorAvatarUrl is string &&
+      data.authorAvatarUrl.size() <= 220000 &&
+      data.authorIsAdmin is bool &&
+      data.title is string &&
+      data.title.size() >= 1 &&
+      data.title.size() <= 100 &&
+      data.description is string &&
+      data.description.size() >= 0 &&
+      data.description.size() <= 2000 &&
+      data.images is list &&
+      data.images.size() >= 1 &&
+      data.images.size() <= 6 &&
+      data.images[0] is string &&
+      data.images[0].size() >= 1 &&
+      data.images[0].size() <= 240000 &&
+      data.fileCount is number &&
+      data.fileCount >= 1 &&
+      data.fileCount <= 20 &&
+      data.fileNames is list &&
+      data.fileNames.size() >= 1 &&
+      data.fileNames.size() <= 20 &&
+      data.fileNames[0] is string &&
+      data.fileNames[0].size() >= 1 &&
+      data.fileNames[0].size() <= 140 &&
+      data.likesCount is number &&
+      data.likesCount >= 0 &&
+      data.likesCount <= 10000000 &&
+      (!('downloadsCount' in data) || (data.downloadsCount is number && data.downloadsCount >= 0 && data.downloadsCount <= 10000000)) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidPostFile(data, postId, fileId) {
+      return data.keys().hasAll([
+        'id',
+        'postId',
+        'authorId',
+        'name',
+        'mimeType',
+        'size',
+        'dataUrl',
+        'order',
+        'createdAt'
+      ]) &&
+      data.keys().hasOnly([
+        'id',
+        'postId',
+        'authorId',
+        'name',
+        'mimeType',
+        'size',
+        'dataUrl',
+        'downloadUrl',
+        'order',
+        'createdAt'
+      ]) &&
+      data.id is string &&
+      data.id == fileId &&
+      isValidId(data.id) &&
+      data.postId is string &&
+      data.postId == postId &&
+      isValidId(data.postId) &&
+      data.authorId is string &&
+      data.authorId == request.auth.uid &&
+      data.name is string &&
+      data.name.size() >= 1 &&
+      data.name.size() <= 140 &&
+      data.mimeType is string &&
+      data.mimeType.size() >= 1 &&
+      data.mimeType.size() <= 100 &&
+      data.size is number &&
+      data.size >= 1 &&
+      data.size <= 26214400 &&
+      data.dataUrl is string &&
+      data.dataUrl.size() >= 0 &&
+      data.dataUrl.size() <= 980000 &&
+      (!('downloadUrl' in data) || (data.downloadUrl is string && data.downloadUrl.size() <= 500)) &&
+      (data.dataUrl.size() > 0 || ('downloadUrl' in data && data.downloadUrl.size() > 0)) &&
+      data.order is number &&
+      data.order >= 0 &&
+      data.order <= 20 &&
+      data.createdAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserAccount(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserAccount(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName',
+          'firstName',
+          'lastName',
+          'birthDate',
+          'avatarUrl',
+          'isAdmin',
+          'language',
+          'roomId',
+          'intensity',
+          'mood',
+          'soundEnabled',
+          'volume',
+          'winterWind',
+          'snowfall',
+          'roomWarmth',
+          'treeLightsIntensity',
+          'favorites',
+          'followingIds',
+          'savedPostIds',
+          'cozyMinutes',
+          'sessionsCount',
+          'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && isOwner(userId);
+    }
+
+    match /publicCreators/{userId} {
+      allow get: if isValidId(userId);
+      allow list: if true;
+      allow create: if isValidId(userId) &&
+        isOwner(userId) &&
+        isValidPublicCreator(incoming(), userId) &&
+        incoming().isAdmin == isAdmin() &&
+        (isAdmin() || incoming().displayName.lower() != 'admin') &&
+        incoming().followersCount == 0 &&
+        (!('downloadsCount' in incoming()) || incoming().downloadsCount == 0) &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) &&
+        isSignedIn() &&
+        isValidPublicCreator(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            isOwner(userId) &&
+            incoming().isAdmin == isAdmin() &&
+            (isAdmin() || incoming().displayName.lower() != 'admin') &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'displayName',
+              'avatarUrl',
+              'isAdmin',
+              'updatedAt'
+            ])
+          ) ||
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['followersCount', 'updatedAt']) &&
+            (incoming().followersCount == existing().followersCount + 1 ||
+              incoming().followersCount == existing().followersCount - 1)
+          ) ||
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['downloadsCount', 'updatedAt']) &&
+            (
+              (!('downloadsCount' in existing()) && incoming().downloadsCount == 1) ||
+              ('downloadsCount' in existing() && incoming().downloadsCount == existing().downloadsCount + 1)
+            )
+          )
+        );
+      allow delete: if isValidId(userId) && (isOwner(userId) || isAdmin());
+    }
+
+    match /posts/{postId} {
+      allow get: if isValidId(postId);
+      allow list: if true;
+      allow create: if isValidId(postId) &&
+        isSignedIn() &&
+        isValidCreatorPost(incoming(), postId) &&
+        incoming().authorId == request.auth.uid &&
+        incoming().authorIsAdmin == isAdmin() &&
+        (isAdmin() || incoming().authorName.lower() != 'admin') &&
+        incoming().likesCount == 0 &&
+        (!('downloadsCount' in incoming()) || incoming().downloadsCount == 0) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(postId) &&
+        isSignedIn() &&
+        isValidCreatorPost(incoming(), postId) &&
+        incoming().id == existing().id &&
+        incoming().authorId == existing().authorId &&
+        incoming().authorIsAdmin == existing().authorIsAdmin &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            (existing().authorId == request.auth.uid || isAdmin()) &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'title',
+              'description',
+              'images',
+              'fileCount',
+              'fileNames',
+              'authorName',
+              'authorAvatarUrl',
+              'updatedAt'
+            ])
+          ) ||
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['likesCount', 'updatedAt']) &&
+            (incoming().likesCount == existing().likesCount + 1 ||
+              incoming().likesCount == existing().likesCount - 1)
+          ) ||
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['downloadsCount', 'updatedAt']) &&
+            (
+              (!('downloadsCount' in existing()) && incoming().downloadsCount == 1) ||
+              ('downloadsCount' in existing() && incoming().downloadsCount == existing().downloadsCount + 1)
+            )
+          )
+        );
+      allow delete: if isValidId(postId) &&
+        isSignedIn() &&
+        (existing().authorId == request.auth.uid || isAdmin());
+
+      match /files/{fileId} {
+        allow get: if isValidId(postId) && isValidId(fileId);
+        allow list: if isValidId(postId);
+        allow create: if isValidId(postId) &&
+          isValidId(fileId) &&
+          isSignedIn() &&
+          isValidPostFile(incoming(), postId, fileId) &&
+          incoming().createdAt == request.time &&
+          exists(/databases/$(database)/documents/posts/$(postId)) &&
+          get(/databases/$(database)/documents/posts/$(postId)).data.authorId == request.auth.uid;
+        allow update: if false;
+        allow delete: if isValidId(postId) &&
+          isValidId(fileId) &&
+          isSignedIn() &&
+          (existing().authorId == request.auth.uid || isAdmin());
+      }
+    }
+  }
+}

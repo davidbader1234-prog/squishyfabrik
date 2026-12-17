@@ -1,0 +1,577 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Cormorant Garamond", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: #0d0806;
+    color: #faf3e8;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  input,
+  textarea {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  img {
+    -webkit-user-drag: none;
+    user-drag: none;
+    pointer-events: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Liquid Glass Surface Styles */
+.liquid-glass-dock {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 236, 212, 0.16) 0%,
+    rgba(42, 22, 14, 0.34) 48%,
+    rgba(24, 12, 8, 0.48) 100%
+  );
+  backdrop-filter: blur(26px) saturate(185%) brightness(1.08);
+  -webkit-backdrop-filter: blur(26px) saturate(185%) brightness(1.08);
+  border: 1px solid rgba(255, 232, 198, 0.28);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 248, 235, 0.42),
+    inset 0 -1px 2px rgba(255, 165, 85, 0.16),
+    0 20px 50px rgba(0, 0, 0, 0.55),
+    0 4px 24px rgba(245, 130, 45, 0.18);
+}
+
+.liquid-glass-kasten {
+  background: linear-gradient(
+    165deg,
+    rgba(255, 248, 236, 0.36) 0%,
+    rgba(255, 205, 145, 0.2) 45%,
+    rgba(235, 140, 62, 0.26) 100%
+  );
+  backdrop-filter: blur(14px) saturate(200%) contrast(1.06);
+  -webkit-backdrop-filter: blur(14px) saturate(200%) contrast(1.06);
+  border: 1px solid rgba(255, 244, 222, 0.62);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.72),
+    inset 0 -2px 6px rgba(255, 145, 55, 0.3),
+    0 8px 24px rgba(0, 0, 0, 0.32),
+    0 0 22px rgba(255, 174, 88, 0.34);
+}
+
+.liquid-glass-panel {
+  background: linear-gradient(
+    170deg,
+    rgba(36, 20, 14, 0.8) 0%,
+    rgba(22, 12, 9, 0.88) 55%,
+    rgba(18, 10, 7, 0.92) 100%
+  );
+  backdrop-filter: blur(32px) saturate(165%) brightness(1.04);
+  -webkit-backdrop-filter: blur(32px) saturate(165%) brightness(1.04);
+  border: 1px solid rgba(255, 226, 186, 0.22);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 244, 225, 0.26),
+    inset 0 -1px 2px rgba(255, 150, 70, 0.12),
+    0 28px 70px rgba(0, 0, 0, 0.68),
+    0 0 40px rgba(235, 120, 40, 0.12);
+}
+
+/* Vivid, Unmistakable Christmas Icon Animations */
+@keyframes smoke-rise-a {
+  0% {
+    transform: translate(0px, 1px) scale(0.6);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(2.8px, -5.2px) scale(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes smoke-rise-b {
+  0% {
+    transform: translate(0px, 1px) scale(0.5);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-1.8px, -5.5px) scale(1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes hearth-flame-dance {
+  0%, 100% {
+    transform: scaleY(0.82) scaleX(0.92) skewX(-4deg);
+    opacity: 0.78;
+  }
+  33% {
+    transform: scaleY(1.18) scaleX(1.06) skewX(5deg);
+    opacity: 1;
+  }
+  66% {
+    transform: scaleY(0.94) scaleX(1.02) skewX(-3deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes search-sweep {
+  0%, 100% {
+    transform: rotate(-11deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(11deg) translateY(-1.5px);
+  }
+}
+
+@keyframes star-spin-pulse {
+  0% {
+    transform: rotate(0deg) scale(0.75);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.25);
+  }
+  100% {
+    transform: rotate(360deg) scale(0.75);
+  }
+}
+
+@keyframes gear-spin-vivid {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes core-pulse-vivid {
+  0%, 100% {
+    transform: scale(0.78);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+}
+
+@keyframes santa-hat-dance {
+  0%, 100% {
+    transform: rotate(-13deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(12deg) translateY(-2.4px);
+  }
+}
+
+@keyframes pom-pom-bounce {
+  0%, 100% {
+    transform: translateY(0px) scale(0.92);
+  }
+  50% {
+    transform: translateY(-2.2px) scale(1.22);
+  }
+}
+
+.anim-smoke-a {
+  animation: smoke-rise-a 1.6s ease-out infinite;
+  transform-origin: 20px 6px;
+}
+
+.anim-smoke-b {
+  animation: smoke-rise-b 1.6s ease-out 0.8s infinite;
+  transform-origin: 20px 6px;
+}
+
+.anim-hearth-flame {
+  animation: hearth-flame-dance 0.65s ease-in-out infinite;
+  transform-origin: 14px 23px;
+}
+
+.anim-search-sweep {
+  animation: search-sweep 2.1s ease-in-out infinite;
+  transform-origin: 14px 14px;
+}
+
+.anim-star-spin {
+  animation: star-spin-pulse 3.2s linear infinite;
+  transform-origin: 12.5px 12.5px;
+}
+
+.anim-gear-spin {
+  animation: gear-spin-vivid 3.2s linear infinite;
+  transform-origin: 14px 14px;
+}
+
+.anim-core-pulse {
+  animation: core-pulse-vivid 1.4s ease-in-out infinite;
+  transform-origin: 14px 14px;
+}
+
+.anim-santa-hat {
+  animation: santa-hat-dance 1.35s ease-in-out infinite;
+  transform-origin: 14px 12px;
+}
+
+.anim-pom-pom {
+  animation: pom-pom-bounce 0.85s ease-in-out infinite;
+  transform-origin: 21.3px 9.2px;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 232, 204, 0.08) 0%,
+    rgba(255, 232, 204, 0.22) 50%,
+    rgba(255, 232, 204, 0.08) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.8s ease-in-out infinite;
+}
+
+/* Custom Range Input for Hearth Controls */
+input[type="range"].hearth-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 228, 196, 0.16);
+  outline: none;
+}
+
+input[type="range"].hearth-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 35%, #fff7e6 0%, #f5b461 55%, #d97724 100%);
+  border: 1.5px solid rgba(255, 250, 240, 0.85);
+  box-shadow: 0 2px 10px rgba(245, 148, 56, 0.55);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].hearth-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].hearth-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 35%, #fff7e6 0%, #f5b461 55%, #d97724 100%);
+  border: 1.5px solid rgba(255, 250, 240, 0.85);
+  box-shadow: 0 2px 10px rgba(245, 148, 56, 0.55);
+  cursor: pointer;
+}
+
+.cozy-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.cozy-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.cozy-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 218, 174, 0.22);
+  border-radius: 999px;
+}
+
+.cozy-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 218, 174, 0.38);
+}
+
+/* Dribbble-inspired Blue Animated Download Button (only turns green/check + Open File once actually downloaded) */
+.dl-btn {
+  --background: #275efe;
+  --rectangle: #184fee;
+  --success: #4672f1;
+  --text: #ffffff;
+  --arrow: #ffffff;
+  --checkmark: #ffffff;
+  --shadow: rgba(10, 22, 50, 0.28);
+  --duration: 2400;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  text-decoration: none;
+  background: var(--background);
+  border-radius: 10px;
+  height: 46px;
+  min-width: 170px;
+  box-shadow: 0 4px 14px -2px var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.25s ease;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+}
+
+.dl-btn:active {
+  transform: scale(0.96);
+  box-shadow: 0 1px 6px -1px var(--shadow);
+}
+
+.dl-btn ul {
+  margin: 0;
+  padding: 9px 18px;
+  list-style: none;
+  text-align: center;
+  position: relative;
+  flex: 1;
+  height: 46px;
+  backface-visibility: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 28px;
+  color: var(--text);
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dl-btn ul li {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.dl-btn ul li:not(:first-child) {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: 0 14px;
+}
+
+.dl-btn ul li:nth-child(1) {
+  top: 0;
+}
+
+.dl-btn ul li:nth-child(2) {
+  top: 46px;
+}
+
+.dl-btn ul li:nth-child(3) {
+  top: 92px;
+}
+
+.dl-btn.is-downloading ul {
+  transform: translateY(-46px);
+}
+
+.dl-btn.is-done ul {
+  transform: translateY(-92px);
+}
+
+.dl-btn .dl-icon-box {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  background: var(--rectangle);
+  overflow: hidden;
+}
+
+.dl-btn .dl-icon-box::before,
+.dl-btn .dl-icon-box::after {
+  content: '';
+  display: block;
+  position: absolute;
+}
+
+.dl-btn .dl-icon-box::before {
+  border-radius: 1px;
+  width: 2px;
+  top: 50%;
+  left: 50%;
+  height: 14px;
+  margin: -7px 0 0 -1px;
+  background: var(--arrow);
+  transition: transform 0.45s ease, opacity 0.3s ease;
+}
+
+.dl-btn .dl-icon-box::after {
+  width: 46px;
+  height: 46px;
+  transform-origin: 50% 0;
+  border-radius: 0 0 80% 80%;
+  background: var(--success);
+  top: 0;
+  left: 0;
+  transform: scaleY(0);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.5s ease;
+}
+
+.dl-btn.is-downloading .dl-icon-box::before {
+  transform: translateY(-16px);
+  opacity: 0.4;
+}
+
+.dl-btn.is-downloading .dl-icon-box::after {
+  transform: scaleY(0.45);
+  border-radius: 0 0 50% 50%;
+}
+
+.dl-btn.is-done .dl-icon-box::before {
+  transform: translateY(24px);
+  opacity: 0;
+}
+
+.dl-btn.is-done .dl-icon-box::after {
+  transform: scaleY(1);
+  border-radius: 0;
+}
+
+.dl-btn .dl-icon-box svg {
+  display: block;
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 50%;
+  top: 50%;
+  margin: -9px 0 0 -9px;
+  fill: none;
+  z-index: 2;
+  stroke-width: 2.2px;
+  stroke: var(--arrow);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Animated Print / AirPrint Button */
+@keyframes printer-paper-feed {
+  0% {
+    transform: translateY(-4px);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+}
+
+.print-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: rgba(255, 240, 215, 0.14);
+  border: 1px solid rgba(255, 224, 178, 0.34);
+  color: #fff7eb;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.print-btn:hover {
+  background: rgba(255, 240, 215, 0.22);
+  border-color: rgba(251, 191, 36, 0.6);
+}
+
+.print-btn:active {
+  transform: scale(0.96);
+}
+
+.print-btn.is-printing .printer-sheet {
+  animation: printer-paper-feed 0.75s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media screen {
+  #kaminabend-print-root {
+    display: none !important;
+  }
+}
+
+@media print {
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  body > *:not(#kaminabend-print-root) {
+    display: none !important;
+  }
+
+  #kaminabend-print-root {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #kaminabend-print-root img {
+    display: block !important;
+    max-width: 100% !important;
+    max-height: 98vh !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 auto 12px auto !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  #kaminabend-print-root pre {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13pt;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    padding: 16px;
+  }
+}

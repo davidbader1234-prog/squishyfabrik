@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#92400e"/>
+      <stop offset="55%" stop-color="#451a03"/>
+      <stop offset="100%" stop-color="#1c0d06"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="20" y1="20" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="45%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="ruby" x1="64" y1="44" x2="64" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f87171"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="64" fill="url(#bg)"/>
+  <circle cx="64" cy="64" r="59" stroke="url(#gold)" stroke-width="3" opacity="0.85"/>
+  <circle cx="64" cy="64" r="52" stroke="#fde68a" stroke-width="1" stroke-dasharray="4 5" opacity="0.45"/>
+  <!-- Festive Royal Admin Crown -->
+  <path d="M30 82L25 46L47 61L64 35L81 61L103 46L98 82H30Z" fill="url(#gold)" stroke="#fffbeb" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="29" y="84" width="70" height="10" rx="5" fill="url(#gold)" stroke="#fffbeb" stroke-width="1.8"/>
+  <!-- Crown Jewels & Sparkle -->
+  <circle cx="64" cy="31" r="4.5" fill="#fffbeb"/>
+  <circle cx="24" cy="43" r="3.5" fill="#fde68a"/>
+  <circle cx="104" cy="43" r="3.5" fill="#fde68a"/>
+  <path d="M64 56L71 67L64 78L57 67L64 56Z" fill="url(#ruby)" stroke="#fef3c7" stroke-width="1.5"/>
+  <circle cx="45" cy="70" r="3.2" fill="#34d399"/>
+  <circle cx="83" cy="70" r="3.2" fill="#34d399"/>
+</svg>
